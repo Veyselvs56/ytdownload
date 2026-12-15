@@ -1,0 +1,41 @@
+{
+  "name": "ytindir",
+  "version": "0.1.0",
+  "description": "Terminalden YouTube videosu ve müziği indirmek için basit, Türkçe bir komut satırı aracı (yt-dlp tabanlı).",
+  "type": "module",
+  "bin": {
+    "ytindir": "bin/cli.js"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "youtube",
+    "indir",
+    "downloader",
+    "yt-dlp",
+    "mp3",
+    "cli"
+  ],
+  "author": "Veyselvs56",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Veyselvs56/ytindir.git"
+  },
+  "homepage": "https://github.com/Veyselvs56/ytindir#readme",
+  "bugs": {
+    "url": "https://github.com/Veyselvs56/ytindir/issues"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.9.0",
+    "cli-progress": "^3.12.0",
+    "commander": "^15.1.0",
+    "ffmpeg-static": "^5.3.0",
+    "picocolors": "^1.1.1"
+  }
+}
