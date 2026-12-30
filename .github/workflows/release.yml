@@ -1,0 +1,35 @@
+name: release
+
+# "v0.3.0" gibi bir etiket gönderilince .exe derlenir ve Releases sayfasına eklenir.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run exe
+
+      - name: .exe açılıyor mu
+        run: |
+          dist/ytdownload.exe --version
+          dist/ytdownload.exe --help
+
+      - name: Releases sayfasına ekle
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/ytdownload.exe dist/ytdownload.exe.sha256 --title "ytdownload $GITHUB_REF_NAME" --generate-notes

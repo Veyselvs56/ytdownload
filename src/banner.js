@@ -19,12 +19,9 @@ const BUYUK_YAZI = [
 
 // Dar terminallerde (ör. 80 sütun altı) bunun yerine araç adı gösterilir.
 const KUCUK_YAZI = [
-  "██╗   ██╗████████╗██╗███╗   ██╗██████╗ ██╗██████╗",
-  "╚██╗ ██╔╝╚══██╔══╝██║████╗  ██║██╔══██╗██║██╔══██╗",
-  " ╚████╔╝    ██║   ██║██╔██╗ ██║██║  ██║██║██████╔╝",
-  "  ╚██╔╝     ██║   ██║██║╚██╗██║██║  ██║██║██╔══██╗",
-  "   ██║      ██║   ██║██║ ╚████║██████╔╝██║██║  ██║",
-  "   ╚═╝      ╚═╝   ╚═╝╚═╝  ╚═══╝╚═════╝ ╚═╝╚═╝  ╚═╝"
+  "╦ ╦╔╦╗╔╦╗╔═╗╦ ╦╔╗╔╦  ╔═╗╔═╗╔╦╗",
+  "╚╦╝ ║  ║║║ ║║║║║║║║  ║ ║╠═╣ ║║",
+  " ╩  ╩ ═╩╝╚═╝╚╩╝╝╚╝╩═╝╚═╝╩ ╩═╩╝"
 ];
 
 // Satır satır kırmızıdan pembeye, oradan maviye geçen renkler.
@@ -40,7 +37,7 @@ function ortala(metin, gorunenUzunluk, alan) {
 
 export function bannerGoster(surum) {
   // Çıktı bir dosyaya ya da başka programa yönlendiriliyorsa süsleme yapma.
-  if (!process.stdout.isTTY || process.env.YTINDIR_BANNER === '0') return;
+  if (!process.stdout.isTTY || process.env.YTDOWNLOAD_BANNER === '0') return;
 
   const sutun = process.stdout.columns || 80;
   const yazi = genislik(BUYUK_YAZI) + 2 <= sutun ? BUYUK_YAZI : KUCUK_YAZI;
@@ -48,7 +45,7 @@ export function bannerGoster(surum) {
 
   const yildizlar = '★ '.repeat(Math.floor(alan / 2)).trimEnd();
   const hosgeldin = `★  Welcome, Developer  ★`;
-  const imza = `ytindir v${surum}  ·  developed by ${GELISTIRICI}`;
+  const imza = `ytdownload v${surum}  ·  developed by ${GELISTIRICI}`;
 
   console.log();
   console.log(pc.yellow(yildizlar));

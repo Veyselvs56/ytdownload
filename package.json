@@ -1,17 +1,17 @@
 {
-  "name": "ytindir",
-  "version": "0.1.0",
-  "description": "Terminalden YouTube videosu ve müziği indirmek için basit, Türkçe bir komut satırı aracı (yt-dlp tabanlı).",
+  "name": "ytdownload-cli",
+  "version": "0.3.0",
+  "description": "Terminalden YouTube videosu ve müziği indirmek için Türkçe/İngilizce komut satırı aracı (yt-dlp tabanlı). / A Turkish/English CLI to download YouTube videos and music.",
   "type": "module",
   "bin": {
-    "ytindir": "bin/cli.js"
+    "ytdownload": "bin/cli.js"
   },
   "files": [
     "bin",
     "src"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=20.12"
   },
   "keywords": [
     "youtube",
@@ -19,23 +19,38 @@
     "downloader",
     "yt-dlp",
     "mp3",
-    "cli"
+    "cli",
+    "subtitles",
+    "playlist",
+    "altyazi",
+    "english",
+    "turkish"
   ],
   "author": "Veyselvs56",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Veyselvs56/ytindir.git"
+    "url": "git+https://github.com/Veyselvs56/ytdownload.git"
   },
-  "homepage": "https://github.com/Veyselvs56/ytindir#readme",
+  "homepage": "https://github.com/Veyselvs56/ytdownload#readme",
   "bugs": {
-    "url": "https://github.com/Veyselvs56/ytindir/issues"
+    "url": "https://github.com/Veyselvs56/ytdownload/issues"
   },
   "dependencies": {
+    "@clack/core": "^1.6.0",
     "@clack/prompts": "^1.9.0",
     "cli-progress": "^3.12.0",
-    "commander": "^15.1.0",
+    "commander": "^14.0.3",
     "ffmpeg-static": "^5.3.0",
     "picocolors": "^1.1.1"
+  },
+  "scripts": {
+    "test": "node --test",
+    "exe": "node exe/derle.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "postject": "^1.0.0-alpha.6",
+    "resedit": "^3.1.1"
   }
 }

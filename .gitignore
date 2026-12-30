@@ -6,3 +6,4 @@ node_modules/
 *.part
 *.ytdl
 .DS_Store
+dist/
