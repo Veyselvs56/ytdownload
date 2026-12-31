@@ -40,18 +40,29 @@ Arka planda [yt-dlp](https://github.com/yt-dlp/yt-dlp) kullanır.
 2. İndirdiğin dosyaya çift tıkla. Başka bir şey kurman gerekmez.
 3. YouTube'da videonun linkini kopyala; program açılınca link hazır gelir, Enter'a bas ve soruları yanıtla.
 
-Windows ilk açılışta "Windows kişisel bilgisayarınızı korudu" diyebilir, çünkü program ücretli bir
-sertifikayla imzalanmadı. Dosyayı bu sayfadan indirdiysen **Ek bilgi → Yine de çalıştır** de. İlk açılışta
-gerekli parçalar indirilip hazırlanır, bu yüzden biraz uzun sürer. Kaldırmak için dosyayı ve
+İlk açılışta gerekli parçalar indirilip hazırlanır, bu yüzden biraz uzun sürer. Kaldırmak için dosyayı ve
 `C:\Users\ADIN\.ytdownload` klasörünü sil.
+
+#### Windows engellerse
+
+Program dijital olarak imzalı olmadığı için Windows uyarı verebilir. Dosyayı bu sayfadan indirdiysen:
+
+| Ne görüyorsun? | Ne yapmalısın? |
+|---|---|
+| Tarayıcı (Edge) indirmeyi durdurdu | `Ctrl+J` ile indirilenleri aç, dosyanın yanındaki **⋯ → Sakla → Yine de sakla** |
+| Mavi ekran: "Windows kişisel bilgisayarınızı korudu" | **Ek bilgi → Yine de çalıştır** |
+| "Akıllı Uygulama Denetimi" engelledi | Bu koruma tek bir programa izin vermeye olanak tanımaz, `.exe` o bilgisayarda açılmaz. Aşağıdaki npm yolunu deneyebilirsin; bu koruma açıkken henüz denenmedi, indirme parçaları da engellenebilir |
 
 ### npm ile (Windows, macOS, Linux)
 
-[Node.js](https://nodejs.org) 20.12 veya üstü gerekir.
+[Node.js](https://nodejs.org) 20.12 veya üstü gerekir, Git gerekmez. Windows'ta bu komutu
+Komut İstemi'ne (cmd) yapıştır:
 
 ```bash
-npm install -g github:Veyselvs56/ytdownload
+npm install -g https://github.com/Veyselvs56/ytdownload/archive/refs/heads/main.tar.gz
 ```
+
+Yeni sürüme geçmek için aynı komutu tekrar çalıştır.
 
 İlk çalıştırmada yt-dlp, resmi GitHub sürümünden bir kereye mahsus indirilir ve SHA-256 ile
 doğrulanır. ffmpeg paketle birlikte gelir; Deno ya da başka bir şey kurmana gerek yok.

@@ -40,18 +40,29 @@ Powered by [yt-dlp](https://github.com/yt-dlp/yt-dlp).
 2. Double-click it. Nothing else to install.
 3. Copy a video link on YouTube; when the program opens the link is filled in. Press Enter and answer the questions.
 
-On first start Windows may say "Windows protected your PC", because the program is not signed with a paid
-certificate. If you downloaded it from this page, choose **More info → Run anyway**. The first start takes
-a little longer while the required parts are downloaded and prepared. To remove it, delete the file and the
-`C:\Users\YOU\.ytdownload` folder.
+The first start takes a little longer while the required parts are downloaded and prepared. To remove it,
+delete the file and the `C:\Users\YOU\.ytdownload` folder.
+
+#### If Windows blocks it
+
+The program is not digitally signed, so Windows may warn you. If you downloaded it from this page:
+
+| What you see | What to do |
+|---|---|
+| The browser (Edge) stopped the download | Open downloads with `Ctrl+J`, then **⋯ → Keep → Keep anyway** next to the file |
+| Blue screen: "Windows protected your PC" | **More info → Run anyway** |
+| Blocked by "Smart App Control" | It has no way to allow a single app, so the `.exe` will not open on that PC. You can try the npm way below; it has not been tested with Smart App Control on, and the download components may be blocked too |
 
 ### With npm (Windows, macOS, Linux)
 
-Requires [Node.js](https://nodejs.org) 20.12 or newer.
+Requires [Node.js](https://nodejs.org) 20.12 or newer; Git is not needed. On Windows, paste this
+into Command Prompt (cmd):
 
 ```bash
-npm install -g github:Veyselvs56/ytdownload
+npm install -g https://github.com/Veyselvs56/ytdownload/archive/refs/heads/main.tar.gz
 ```
+
+To update, run the same command again.
 
 On first run, yt-dlp is downloaded once from its official GitHub release and verified with
 SHA-256. ffmpeg comes bundled; you do not need to install Deno or anything else.
