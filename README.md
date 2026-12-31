@@ -62,7 +62,11 @@ Komut İstemi'ne (cmd) yapıştır:
 npm install -g https://github.com/Veyselvs56/ytdownload/archive/refs/heads/main.tar.gz
 ```
 
-Yeni sürüme geçmek için aynı komutu tekrar çalıştır.
+Yeni sürüme geçmek için:
+
+```bash
+npm install -g --prefer-online https://github.com/Veyselvs56/ytdownload/archive/refs/heads/main.tar.gz
+```
 
 İlk çalıştırmada yt-dlp, resmi GitHub sürümünden bir kereye mahsus indirilir ve SHA-256 ile
 doğrulanır. ffmpeg paketle birlikte gelir; Deno ya da başka bir şey kurmana gerek yok.

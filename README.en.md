@@ -62,7 +62,11 @@ into Command Prompt (cmd):
 npm install -g https://github.com/Veyselvs56/ytdownload/archive/refs/heads/main.tar.gz
 ```
 
-To update, run the same command again.
+To update to a new version:
+
+```bash
+npm install -g --prefer-online https://github.com/Veyselvs56/ytdownload/archive/refs/heads/main.tar.gz
+```
 
 On first run, yt-dlp is downloaded once from its official GitHub release and verified with
 SHA-256. ffmpeg comes bundled; you do not need to install Deno or anything else.
